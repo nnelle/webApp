@@ -1,0 +1,153 @@
+{% extends "base.html"%}
+{% load static %}
+
+    
+    
+{% block content %}  
+    
+    <style>
+        /* General Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            color: black;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #007bff;
+        }
+
+        /* Image Styles */
+        .image_s {
+            position: relative;
+            width: 213px;
+            overflow: hidden;
+        }
+
+        .image__img {
+            display: block;
+            width: 100%;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .image__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            color: #000000;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .image__overlay:hover {
+            opacity: 1;
+        }
+
+        .image_s:hover .image__img {
+            transform: scale(1.1);
+            opacity: 0.3;
+        }
+
+        .image__title {
+            font-size: 2em;
+            font-weight: bold;
+            transform: translateY(20px);
+            transition: transform 0.25s;
+        }
+
+        .image__description {
+            font-size: 1.25em;
+            margin-top: 0.25em;
+            transform: translateY(20px);
+            transition: transform 0.25s;
+        }
+
+        .image__overlay:hover .image__title,
+        .image__overlay:hover .image__description {
+            transform: translateY(0);
+        }
+
+        /* General Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fadeInUp {
+            animation: fadeInUp 0.5s ease-in-out;
+        }
+
+    </style>
+
+            <main class="col-md-8 offset-md-2 px-4">
+
+                {% include "modal.html" %}
+                {% include "search.html" %}
+
+                <div>
+
+                    {% for pos in post %}
+                        <div class="container" id="{{pos.id}}">
+                            <div class="row justify-content-center">
+                                <div class="col-md-12 mx-auto">
+                                    <div class="post-card mb-4 shadow-sm p-3 bg-white rounded">
+
+                                        {% if pos.image %}
+                                            <img src="{{ pos.image.url }}" alt="Post Image" class="post-image img-fluid rounded mb-3"
+                                            style="width: 100%; height: auto;">
+                                        {% endif %}
+
+                                        <div class="post-content" style="margin-left: 19px;">
+                                            <h5><a href="/profile/{{pos.user}}" style="text-decoration: none;">@{{pos.user}}</a></h5>
+                                            <p>{{pos.caption}}</p>
+                                            <p class="text-muted small">{{pos.created_at}}</p>
+                                            <hr>
+                                            <div class="d-flex justify-content-between align-items-center" style="margin-bottom: 8px; margin-right: 10px;">
+                                                <a href="/like-post/{{pos.id}}" class="btn btn-outline-primary btn-sm">
+                                                    <i class="fa-solid fa-thumbs-up"></i> Like
+                                                </a>
+
+                                                {% if pos.no_of_likes == 0 %}
+                                                    <p class="mb-0 small">0</p>
+                                                {% elif pos.no_of_likes == 1 %}
+                                                    <p class="mb-0 small">Liked by {{pos.no_of_likes}} person</p>
+                                                {% else %}
+                                                    <p class="mb-0 small">Liked by {{pos.no_of_likes}} people</p>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="text-center text-muted mt-4">No posts to explore yet.</p>
+                    {% endfor %}
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+{% endblock %}
+
+  

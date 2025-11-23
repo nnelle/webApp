@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+
+    <title>BiPsu</title>
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <link rel="stylesheet" href="{% static 'css/comment.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/index.css' %}">
+    <link rel='stylesheet' type='text/css' media='screen' href="{% static 'styles/index.css' %}">
+
+    <style>
+        /* Custom styles for the sidebar */
+        .sidebar {
+            background-color: #f8f9fa;
+            height: 100vh;
+            color: black;
+            transition: all 0.3s;
+        }
+
+        .sidebar:hover {
+            background-color: #e6e918ff;
+        }
+
+         .sidebar .nav-item {
+            font-size: 1.1rem;
+            text-align: center;
+            {% comment %} margin-left: 2rem; {% endcomment %}
+           
+           
+        }
+
+        .sidebar .text-center {
+            margin-bottom: 2rem;
+        }
+
+        .nav-link {
+            color: #090123ff ;
+        }
+
+        .nav-link:hover {
+            color: #1b18e8ff;
+        }
+
+        .profile-pic {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.1);
+        }
+
+        a {
+            color: black;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #007bff;
+        }
+
+        .post-card {
+            transition: transform 0.3s;
+        }
+
+        .post-card:hover {
+            transform: scale(1.02);
+        }
+
+        .post-image {
+            transition: transform 0.3s;
+        }
+
+        .post-image:hover {
+            transform: scale(1.05);
+        }
+
+       
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top" style="background-color: #081082ff;">
+        <div class="container-fluid mt-2">
+            <a class="navbar-brand" href="/">
+                <img src="{% static 'images/images.jpeg' %}" alt="Logo" style="height: 45px; width: auto; border-radius: 25px;">
+            </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item mx-2">
+                    <a class="nav-link active me-3 text-white" aria-current="page" href="/explore">Explore</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link me-3 text-white" href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                    data-bs-whatever="@getbootstrap">Create Post</a>
+                </li>
+                <li class="nav-item dropdown mx-2">
+                    <a class="nav-link active me-3 text-white" aria-current="page" href="/profile/{{user}}">Profile</a>
+                </li>
+                 <li class="nav-item mx-2">
+                    <a class="nav-link active me-3 text-white" aria-current="page" href="/loginn">Signup</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link me-3 text-white" href="/logout/">Logout</a>
+                </li>
+            </ul>
+           <form class="d-flex" role="search" style="min-width: 620px;">
+        <input class="form-control me-2 flex-grow-1" type="search" placeholder="Search" aria-label="Search" />
+        <button class="btn btn-outline-primary text-white" type="submit">Search</button>
+      </form>
+            </div>
+        </div>
+    </nav>
+        <div class="container-fluid mt-5" >
+            <div class="row">
+                <nav class="col-md-2 d-none d-md-block sidebar" style="position: fixed;">
+                    <div class="text-center mt-5 pt-2">
+                        <img src="{{profile.profileimg.url}}" alt="Profile Picture" class="profile-pic">
+                        <h6 class="mt-2"><a href="/profile/{{user}}" style="text-decoration:none;">{{user}}</a></h6>
+                    </div>
+                        <ul class="nav flex-column mt-4">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="/">
+                                    <i class="fa-solid fa-house mr-1"></i> Home
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/explore">
+                                    <i class="fa-solid fa-compass mr-1"></i> Explore
+                                </a>
+                            </li> 
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                    data-bs-whatever="@getbootstrap">
+                                    <i class="fa-solid fa-circle-plus mr-1"></i> Create Post
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/profile/{{user}}">
+                                    <i class="fa-solid fa-user mr-1"></i> Profile
+                                </a>
+                            </li>    
+                             <li class="nav-item">
+                                <a class="nav-link" href="/loginn">
+                                    <i class="fa-solid fa-compass mr-1"></i> Signup
+                                </a>
+                            </li>   
+                            <li class="nav-item">
+                                <a class="nav-link" href="/logout/">
+                                    <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+                                </a>
+                            </li>
+                        </ul>
+                </nav>
+    {% block content %}
+
+    {% endblock content %}
+    
+                
+ <aside style=" position: fixed; right: 0;  top: 70px;  width: 240px;  height: 100vh; font-size: 0.8rem; background-color: #f8f9fa;  border-left: 1px solid #ddd;">
+      <div class="right-sidebar p-3 rounded shadow-sm" style="background-color: #e8ecefff;">
+        <h5 class="mb-3">Schools</h5>
+        <ul class="list-unstyled">
+          <li><a href="#"></a></li>
+          <li><a href="#">School of Engineering</a></li><br>
+          <li><a href="#">School of Teacher Education</a></li><br>
+          <li><a href="#">School of Technology and Computer Studies</a></li><br>
+          <li><a href="#">School of Arts and Sciences</a></li><br>
+          <li><a href="#">School of Criminal Justice Education</a></li><br>
+          <li><a href="#">School of Management and Entrepreneurship</a></li><br>
+          <li><a href="#">School of Nursing and Health Sciences</a></li><br>
+        </ul>
+        <hr>
+        <h6>Trending Topics</h6>
+        <ul class="list-unstyled">
+          <li>#CampusLife</li>
+          <li>#STCS</li>
+          <li>#BIPSU</li>
+          <li>#Technology</li>
+        </ul>
+      </div>
+    </aside>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+
+</html>

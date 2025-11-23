@@ -1,0 +1,162 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In / Sign Up</title>
+
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+  <body>
+
+    <div class="container" id="container">
+
+      <!-- SIGN UP -->
+      <div class="form-container sign-up-container active"><br><br>
+        <form method="post">
+          {% csrf_token %}
+          <h1>Create Account</h1>
+          {% if invalid %}
+              <div class="alert alert-danger" role="alert">
+          {{ invalid }}
+              </div>
+          {% endif %}
+          <div class="infield">
+            <input type="text" placeholder="first name" name="fnm" required />
+            <label></label>
+          </div>
+          <div class="infield">
+            <input type="text" placeholder="last name" name="lnm" required />
+            <label></label>
+          </div>
+          <div class="infield">
+            <input type="text" placeholder="middle name" name="mnm" required />
+            <label></label>
+          </div>
+          <div class="infield">
+            <input type="text" placeholder="address" name="adrs" required />
+            <label></label>
+          </div>
+          <div class="infield">
+            <input type="text" placeholder="citizenship" name="ctznship" required />
+            <label></label>
+          </div>
+          <div class="infield">
+            <input type="text" placeholder="Gender" name="gender" list="gender-options" required />
+            <datalist id="gender-options">
+              <option value="female"></option>
+              <option value="male"></option>
+              <option value="other"></option>
+            </datalist>
+            <label></label>
+          </div>
+          <div class="infield">
+            <input type="text" placeholder="School" name="school" list="school-options" required />
+              <datalist id="school-options">
+                <option value="SOE">SOE</option>
+                <option value="STED">STED</option>
+                <option value="STCS">STCS</option>
+                <option value="SAS">SAS</option>
+                <option value="SME">SME</option>           
+              </detalist>
+            <label></label>
+          </div>
+          <div class="infield">
+            <input type="text" placeholder="Phone Number" name="phone" required />
+            <label></label>
+          </div>
+          <div class="infield">
+            <input type="email" placeholder="Email" name="email" required />
+            <label></label>
+          </div>
+          <div class="infield">
+            <input type="password" placeholder="Password" name="pwd" required />
+            <label></label>
+          </div><br>
+          
+            <button type="submit" name="sign_up">Sign Up</button>
+        
+          <div class="mobile-toggle">
+            <button type="button" id="mobileSignIn">Sign In</button>
+          </div><br><br>
+        </form>       
+      </div><br><br>
+
+      <!-- SIGN IN -->
+      <div class="form-container sign-in-container">
+        <form method="post">
+          {% csrf_token %}
+              <h1>Sign in</h1>
+          {% if invalid %}
+              <div class="alert alert-danger" role="alert">
+          {{ invalid }}
+              </div>
+          {% endif %}
+          <div class="infield">
+            <input type="text" placeholder="Email" name="fnm" required />
+            <label></label>
+          </div>
+          <div class="infield">
+            <input type="password" placeholder="Password" name="pwd" required />
+            <label></label>
+          </div>
+          <div>
+          <a href="#" class="forgot">Forgot your password?</a><br><br>
+          </div>
+          <button type="submit" name="sign_in">Sign In</button>
+          
+          <div class="mobile-toggle">
+            <button type="button" id="mobileSignUp">Sign Up</button>
+          </div>
+        </form>       
+      </div>  
+
+      <!-- OVERLAY -->
+      <div class="overlay-container" id="overlayCon">
+        <div class="overlay">
+          <div class="overlay-panel overlay-left">
+            <h1>Welcome Back!</h1>
+            <p>To keep connected with us please login with your personal info</p>
+            <br><br>
+            <button class="ghost" id="signIn">Sign In</button>
+          </div>
+          <div class="overlay-panel overlay-right">
+            <h1>Welcome to BIPSU!</h1>
+            <p>Join our School of innovators and start your digital journey with us.</p>
+            <br><br>
+            <button class="ghost" id="signUp">Sign Up</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Animation toggle
+      const signUpButton = document.getElementById('signUp');
+      const signInButton = document.getElementById('signIn');
+      const container = document.getElementById('container');
+
+      signUpButton.addEventListener('click', () => {
+        container.classList.add("right-panel-active");
+      });
+
+      signInButton.addEventListener('click', () => {
+        container.classList.remove("right-panel-active");
+      });
+
+        // Mobile toggle buttons
+      const mobileSignIn = document.getElementById('mobileSignIn');
+      const mobileSignUp = document.getElementById('mobileSignUp');
+
+      mobileSignIn.addEventListener('click', () => {
+        document.querySelector('.sign-in-container').classList.add('active');
+        document.querySelector('.sign-up-container').classList.remove('active');
+      });
+
+      mobileSignUp.addEventListener('click', () => {
+        document.querySelector('.sign-up-container').classList.add('active');
+        document.querySelector('.sign-in-container').classList.remove('active');
+      });
+    </script>
+  </body>
+</html>
